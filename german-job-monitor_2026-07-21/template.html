@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Job Market Monitor</title>
+<style>
+:root { color-scheme: light;
+  --g:#15803d; --gbg:#dcfce7; --y:#a16207; --ybg:#fef9c3; --r:#b91c1c; --rbg:#fee2e2;
+  --ink:#1e293b; --mut:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px}
+h1{font-size:22px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.card.active{outline:2px solid var(--ink)}
+.card b{font-size:24px;display:block}
+.card span{color:var(--mut);font-size:12px}
+.card.g b{color:var(--g)} .card.y b{color:var(--y)} .card.r b{color:var(--r)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.panel h2{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#dc2626;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.news{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.ni{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;background:var(--bg);cursor:pointer}
+.ni:hover{background:#eef2f7}
+.ni .d{color:var(--mut);font-size:11px;white-space:nowrap;margin-top:2px;min-width:74px}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap;margin-top:1px}
+.tag.neg{background:var(--rbg);color:var(--r)} .tag.pos{background:var(--gbg);color:var(--g)} .tag.mix{background:var(--ybg);color:var(--y)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+input[type=search],select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;color:var(--ink)}
+input[type=search]{flex:1;min-width:180px}
+.chip{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{position:sticky;top:0;background:#f1f5f9;text-align:left;padding:9px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);cursor:pointer;user-select:none}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr.row:hover{background:#f8fafc;cursor:pointer}
+.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;display:inline-block}
+.b.G{background:var(--gbg);color:var(--g)} .b.Y{background:var(--ybg);color:var(--y)} .b.R{background:var(--rbg);color:var(--r)}
+.nm{font-weight:600} .nm a{color:var(--ink);text-decoration:none} .nm a:hover{text-decoration:underline}
+.mut{color:var(--mut);font-size:12px}
+.tk{font-family:ui-monospace,monospace;font-size:12px}
+.up{color:var(--g)} .down{color:var(--r)} .flat{color:var(--mut)}
+.links a{font-size:11px;margin-right:7px;color:#2563eb;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.detail td{background:#f8fafc;font-size:13px;color:#334155}
+.score{font-variant-numeric:tabular-nums;font-weight:700}
+.ovr{font-size:11px;padding:3px 5px;border-radius:6px;border:1px solid var(--line)}
+.foot{color:var(--mut);font-size:11px;margin:16px 0;line-height:1.6}
+.count{color:var(--mut);font-size:12px;margin:6px 0}
+@media(max-width:700px){ td:nth-child(4),th:nth-child(4),td:nth-child(5),th:nth-child(5){display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🇩🇪 German Job Market Monitor <span class="mut" style="font-weight:400;font-size:13px">— English-friendly employers, risk-rated</span></h1>
+  <div class="sub">Last updated: <b>__UPDATED__</b> · Auto-refreshes daily at 00:00 · <span id="total"></span> companies tracked</div>
+
+  <div class="cards" id="cards">
+    <div class="card g" data-tier="G"><b id="cG">0</b><span>🟢 GREEN — safe to apply<br>market leaders, strong finances, unicorns</span></div>
+    <div class="card y" data-tier="Y"><b id="cY">0</b><span>🟡 YELLOW — solid but watch<br>stable mid-tier, incl. auto OEMs</span></div>
+    <div class="card r" data-tier="R"><b id="cR">0</b><span>🔴 RED — risky<br>falling stocks, layoffs, unknown startups</span></div>
+    <div class="card" data-tier=""><b id="cAll">0</b><span>All companies</span></div>
+  </div>
+
+  <div class="panel" style="border:2px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#ffffff)">
+    <h2>🎯 Job matches for Avetik <span class="mut" style="font-weight:400">— IT Admin · SysAdmin · Infrastructure · IT Support/Lead · rescanned nightly from career-site APIs · CV on file (Munich, EU Blue Card, EN C1/DE A1)</span></h2>
+    <div id="matches" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px"></div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="live"></span> Market news affecting ratings <span class="mut" style="font-weight:400">(click item to filter)</span></h2>
+    <div class="news" id="news"></div>
+  </div>
+
+  <div class="ctrl">
+    <input type="search" id="q" placeholder="Search company, industry, city…">
+    <select id="city"><option value="">All cities</option></select>
+    <select id="ind"><option value="">All industries</option></select>
+    <button class="chip" id="fIpo">📈 Listed only</button>
+    <button class="chip" id="fVisa">🛂 Visa support</button>
+    <button class="chip" id="fMuc">📍 Munich</button>
+    <button class="chip" id="fVer">✔ Verified rating</button>
+  </div>
+  <div class="count" id="count"></div>
+
+  <table>
+    <thead><tr>
+      <th data-k="n">Company</th><th data-k="t">Rating</th><th data-k="s">Score</th>
+      <th data-k="city">City</th><th data-k="ind">Industry</th><th data-k="price">Stock</th>
+      <th data-k="jobs">Jobs DE</th><th>Why</th><th>Reviews</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <div class="foot">
+    <b>Scores</b> are individual per company: base tier + 1-year & 3-month stock performance + fundamentals signals (unicorn status, profitability, market leadership, layoffs/restructuring) + hiring activity (open DE jobs) + a bonus for share price >€100. Stock prices: finanzen.net closing prices 20-21 Jul 2026 (€ = XETRA, $ = US listing). "Jobs DE" = exact count of open positions <b>in Germany</b>, pulled live from each employer's own ATS (Greenhouse, Ashby, Lever, Recruitee, SmartRecruiters, Personio, Workable, join.com) and filtered to German locations; 🌍 = global total; "—" = employer uses a custom career site with no public API, so no exact count is available (we never estimate). Click the number to open the board.<br>
+    <b>Methodology:</b> GREEN = global top performers, financially strong listed companies, or funded unicorns (Helsing, Celonis, DeepL, n8n…). YELLOW = stable mid-market & profitable-but-pressured firms, incl. automotive OEMs (Mercedes, BMW). RED = crashed stocks (TeamViewer €5.80, HelloFresh €3.62, Puma), companies in layoff waves (ZF, Continental), insolvencies, and early-stage startups with no financial visibility (e.g. apaleo). Ratings marked "auto" are rule-based — verify before deciding. Your manual overrides (dropdown in expanded row) are saved locally.<br>
+    <b>⚠️ This is orientation, not financial or career advice.</b> Always check the latest Kununu/Glassdoor reviews and news before applying or relocating.
+  </div>
+</div>
+<script>
+/*__DATA__*/
+const NEWS=[
+ {d:"2026-07-21",c:"Prices & jobs refreshed",t:"mix",x:"All listed stock prices updated (finanzen.net, 20-21 Jul close); Germany-only open-position counts now pulled LIVE from each employer's ATS (143 companies covered) — e.g. Helsing 96, SumUp 88, Flixbus 83, Wolt 57, GetYourGuide 42",f:""},
+ {d:"2026-07-20",c:"Rheinmetall",t:"neg",x:"Defense correction: stock −46% over 1 year (€990) despite full order books — still GREEN on fundamentals, score reduced",f:"rheinmetall"},
+ {d:"2026-07-20",c:"Puma",t:"pos",x:"Recovery confirmed: €29.30, +31% 1yr after the 2025 crash; Anta takeover speculation — upgraded RED → YELLOW",f:"puma"},
+ {d:"2026-07-20",c:"Intel",t:"pos",x:"$97, +320% 1yr (foundry turnaround) — upgraded RED → YELLOW; German Magdeburg fab remains cancelled",f:"intel"},
+ {d:"2026-07-20",c:"Bayer",t:"pos",x:"€47.31, +75% 1yr — litigation fears easing, pharma pipeline delivering; strongest DAX recovery story",f:"bayer"},
+ {d:"2026-07-14",c:"Volkswagen / MOIA",t:"neg",x:"VW reportedly eyeing up to 100,000 job cuts and plant closures — whole German auto supply chain affected",f:"automotive"},
+ {d:"2026-07-13",c:"TeamViewer",t:"mix",x:"Stock €5.80 (+18% in July rebound) but still −87% from highs; Q2 report due — RED until sustained recovery",f:"teamviewer"},
+ {d:"2026-07-10",c:"Delivery Hero",t:"pos",x:"Uber reportedly bidding €41.50/share (~€13B takeover) — stock at €36.21; upgraded RED → YELLOW",f:"delivery hero"},
+ {d:"2026-07-09",c:"SAP",t:"mix",x:"EU antitrust case closed; Dremio acquisition completed; stock €138 (−30% YTD) — stays GREEN (Morningstar fair value €265), Q2 on Jul 23",f:"sap"},
+ {d:"2026-07-08",c:"Zalando",t:"pos",x:"Strong recovery: €26.62, +10% in a week; profitable market leader after absorbing About You — GREEN",f:"zalando"},
+ {d:"2026-07-05",c:"HelloFresh",t:"neg",x:"€3.62, near 52-week low, −39% YTD; shrinking customers, existential strategy shift — RED",f:"hellofresh"},
+ {d:"2025-10-02",c:"ZF Friedrichshafen",t:"neg",x:"Up to 14,000 job cuts in Germany; retreat from EV drivetrain division — RED",f:"zf"},
+ {d:"2025-10-09",c:"n8n",t:"pos",x:"New unicorn: $2.5B valuation after $180M Series C led by Accel — GREEN",f:"n8n"},
+ {d:"2025-09-25",c:"Bosch",t:"neg",x:"Cutting 13,000 mobility-division jobs to close €2.5bn cost gap — downgraded to YELLOW",f:"bosch"},
+ {d:"2025-09",c:"Continental / Elektrobit",t:"neg",x:"7,150 job cuts (majority in Germany), company split — RED",f:"continental"},
+ {d:"2025-06",c:"Helsing",t:"pos",x:"$694M Series D at ~$14B valuation — Germany's most valuable startup, defense-AI boom — GREEN",f:"helsing"},
+ {d:"2025-05-06",c:"Parloa",t:"pos",x:"Unicorn at $1B after $120M Series C — AI contact-center agents — GREEN",f:"parloa"},
+];
+// Job matches for Avetik — refreshed nightly. fit: 1=exact, 2=strong, 3=partial. isNew flags fresh finds.
+const MATCHES=[
+ {co:"Wolt (DoorDash)",tier:"G",title:"Senior IT Engineer — Device Management",loc:"Berlin / EU hubs",fit:1,url:"https://job-boards.greenhouse.io/wolt/jobs/7836247",note:"Device management (Intune/Jamf/MDM) = your core specialty; English-first, GREEN, 59 DE openings",isNew:true},
+ {co:"Wolt (DoorDash)",tier:"G",title:"Senior Corporate Infrastructure Engineer",loc:"Berlin / EU hubs",fit:2,url:"https://job-boards.greenhouse.io/wolt/jobs/7841556",note:"Corporate IT infrastructure — same team, apply to both",isNew:true},
+ {co:"Airbus",tier:"G",title:"IT Technology & Operations Specialist — Digital Mockups",loc:"Hamburg",fit:2,url:"https://ag.wd3.myworkdayjobs.com/Airbus",note:"476 DE openings, 25 in Digital/IT family — search the portal; defense/aero boom",isNew:true},
+ {co:"Rheinmetall",tier:"G",title:"Senior IT Application Specialist — 3rd Level Support Windows",loc:"Germany",fit:1,url:"https://www.rheinmetall.com/en/job/_senior__it_application_specialist__m_w_d__3rd_level_support_windows/1061273",note:"3rd-level Windows support = your exact profile; defense boom, 1,291 open roles group-wide; German (m/w/d) likely needed",isNew:true},
+ {co:"Rheinmetall",tier:"G",title:"Siemens System Administrator F-35 (m/w/d)",loc:"Germany",fit:2,url:"https://www.rheinmetall.com/en/career/vacancies",note:"SysAdmin on the F-35 program — search 'System Administrator' on their portal",isNew:true},
+ {co:"Helsing",tier:"G",title:"IT Support Specialist",loc:"Munich",fit:1,url:"https://helsing.ai/jobs/4893273101",note:"Exact ITSD/endpoint fit, your city, GREEN unicorn",isNew:false},
+ {co:"Helsing",tier:"G",title:"IT Engineer",loc:"Munich",fit:1,url:"https://helsing.ai/jobs/4381151101",note:"Endpoint + infrastructure; step up from support",isNew:false},
+ {co:"Helsing",tier:"G",title:"IT Support Engineer",loc:"Berlin / Munich",fit:1,url:"https://helsing.ai/jobs/4903759101",note:"Same team as #1 — apply to both",isNew:false},
+ {co:"SAP (Delos Cloud)",tier:"G",title:"IT Technology Services Specialist — Linux Admin",loc:"Walldorf",fit:2,url:"https://jobs.sap.com/job/Walldorf-Delos-Cloud-IT-Technology-Services-Specialist-%28mwd%29-%28Linux-Admin-&-Systembetrieb%29-%28wmd%29-69190/1399537333/",note:"Linux/system ops; German likely required (m/w/d)",isNew:false},
+ {co:"SumUp",tier:"G",title:"IT Infrastructure & Systems Internal Auditor",loc:"Berlin",fit:2,url:"https://sumup.com/careers/positions/8325599002",note:"Maps to your ISO 27001 / asset-audit experience",isNew:false},
+ {co:"SumUp",tier:"G",title:"IT Security Specialist",loc:"Frankfurt",fit:3,url:"https://sumup.com/careers/positions/8416174002",note:"Security-adjacent; endpoint hardening relevant",isNew:false},
+ {co:"n8n",tier:"G",title:"Sr Cloud Engineer — Infrastructure & Networking",loc:"EU remote",fit:3,url:"https://jobs.ashbyhq.com/n8n/b36e40e4-19d8-4d7e-a9b2-bddc9a59a63e",note:"Stretch (cloud-heavy) but remote & hot unicorn",isNew:false},
+];
+const FITN={1:["EXACT FIT","#1d4ed8","#dbeafe"],2:["STRONG","#4338ca","#e0e7ff"],3:["PARTIAL","#64748b","#f1f5f9"]};
+const TIERN={G:"GREEN",Y:"YELLOW",R:"RED"};
+let tier="", q="", city="", ind="", ipo=false, visa=false, muc=false, ver=false, sortK="s", sortD=-1, open=null;
+const OVR=JSON.parse(localStorage.getItem("tierOverrides")||"{}");
+DATA.forEach(c=>{ c.bt=c.t; if(OVR[c.n]) c.t=OVR[c.n]; });
+
+const $=id=>document.getElementById(id);
+function counts(){let g=0,y=0,r=0;DATA.forEach(c=>{if(c.t=="G")g++;else if(c.t=="Y")y++;else r++;});
+ $("cG").textContent=g;$("cY").textContent=y;$("cR").textContent=r;$("cAll").textContent=DATA.length;$("total").textContent=DATA.length;}
+function fill(sel,vals){vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);});}
+fill($("city"),[...new Set(DATA.map(c=>c.city).filter(Boolean))].sort());
+fill($("ind"),[...new Set(DATA.map(c=>c.ind).filter(Boolean))].sort());
+
+function filtered(){
+ let L=DATA.filter(c=>
+  (!tier||c.t==tier)&&(!city||c.city==city)&&(!ind||c.ind==ind)&&
+  (!ipo||c.tick)&&(!visa||c.visa)&&(!muc||/munich|münchen/i.test(c.city))&&(!ver||c.src=="curated")&&
+  (!q||(c.n+" "+c.ind+" "+c.city+" "+c.why).toLowerCase().includes(q)));
+ L.sort((a,b)=>{let x=a[sortK],y=b[sortK];
+  const xn=(x==null||x===""),yn=(y==null||y===""); // empty/unknown always sinks to the bottom
+  if(xn&&yn)return 0; if(xn)return 1; if(yn)return -1;
+  return (typeof x=="number"&&typeof y=="number"? x-y : (""+x).localeCompare(""+y))*sortD;});
+ return L;
+}
+function esc(s){return (s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function render(){
+ const L=filtered();
+ $("count").textContent=L.length+" companies shown";
+ $("tb").innerHTML=L.map((c,i)=>{
+  const p=c.price!=null?((c.cur||"€")+c.price.toFixed(2)):(c.tick?"—":"");
+  const ar=c.trend=="up"?"▲":c.trend=="down"?"▼":c.trend=="flat"?"■":"";
+  const y1=c.yr1!=null?`<br><span class="mut" style="font-size:11px">${c.yr1>0?"+":""}${c.yr1.toFixed(1)}% 1y</span>`:"";
+  const stock=c.tick?`<span class="tk">${esc(c.tick)}</span> <span class="${c.trend||'flat'}">${p} ${ar}</span>${y1}`:'<span class="mut">private</span>';
+  const jb=c.jobs!=null?`<a href="${esc(c.jobsUrl||c.career)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none"><b>${c.jobs}</b>${c.jobsAll?`<span class="mut"> / ${c.jobsAll} 🌍</span>`:""}</a>`:'<span class="mut">—</span>';
+  let row=`<tr class="row" data-i="${i}">
+   <td class="nm">${c.career?`<a href="${esc(c.career)}" target="_blank" onclick="event.stopPropagation()">${esc(c.n)}</a>`:esc(c.n)}${c.src!="curated"?' <span class="mut" title="rule-based rating">·auto</span>':''}</td>
+   <td><span class="b ${c.t}">${TIERN[c.t]}</span></td>
+   <td class="score">${c.s}</td>
+   <td>${esc(c.city)}</td><td class="mut">${esc(c.ind)}</td>
+   <td>${stock}</td>
+   <td>${jb}</td>
+   <td class="mut" style="max-width:260px">${esc(c.why)}</td>
+   <td class="links">${c.gd?`<a href="${esc(c.gd)}" target="_blank" onclick="event.stopPropagation()">Glassdoor</a>`:""}${c.ku?`<a href="${esc(c.ku)}" target="_blank" onclick="event.stopPropagation()">Kununu</a>`:""}${c.li?`<a href="${esc(c.li)}" target="_blank" onclick="event.stopPropagation()">LinkedIn</a>`:""}</td>
+  </tr>`;
+  if(open===c.n) row+=`<tr class="detail"><td colspan="9">${esc(c.sum)}<br><br>
+   <b>Visa/relocation:</b> ${esc(c.visa)||"not specified"} &nbsp;·&nbsp;
+   <b>My rating override:</b> <select class="ovr" data-n="${esc(c.n)}" onclick="event.stopPropagation()">
+    <option value="">default</option><option value="G" ${OVR[c.n]=="G"?"selected":""}>GREEN</option>
+    <option value="Y" ${OVR[c.n]=="Y"?"selected":""}>YELLOW</option><option value="R" ${OVR[c.n]=="R"?"selected":""}>RED</option>
+   </select></td></tr>`;
+  return row;
+ }).join("");
+ document.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>{const c=filtered()[tr.dataset.i];open=(open===c.n?null:c.n);render();});
+ document.querySelectorAll(".ovr").forEach(s=>s.onchange=e=>{const n=e.target.dataset.n;
+  if(e.target.value)OVR[n]=e.target.value;else delete OVR[n];
+  localStorage.setItem("tierOverrides",JSON.stringify(OVR));
+  const c=DATA.find(x=>x.n==n); c.t=OVR[n]||c.bt; counts();render();});
+}
+$("matches").innerHTML=MATCHES.map(m=>{const[fn,fc,fb]=FITN[m.fit];return `<a href="${esc(m.url)}" target="_blank" style="text-decoration:none;color:inherit"><div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:100%">
+ ${m.isNew?'<span class="b" style="background:#fee2e2;color:#b91c1c">NEW</span> ':''}<span class="b" style="background:${fb};color:${fc}">${fn}</span> <span class="b ${m.tier}">${TIERN[m.tier]}</span><br>
+ <b style="font-size:13px">${esc(m.title)}</b><br>
+ <span class="mut" style="font-size:12px">${esc(m.co)} · ${esc(m.loc)}</span><br>
+ <span style="font-size:11.5px;color:#334155">${esc(m.note)}</span><br>
+ <span style="color:#2563eb;font-size:12px;font-weight:600">Apply →</span></div></a>`;}).join("");
+$("news").innerHTML=NEWS.map(n=>`<div class="ni" data-f="${n.f}">
+ <span class="d">${n.d}</span><span class="tag ${n.t}">${n.t=="pos"?"POSITIVE":n.t=="neg"?"NEGATIVE":"MIXED"}</span>
+ <span><b>${n.c}:</b> ${n.x}</span></div>`).join("");
+document.querySelectorAll(".ni").forEach(el=>el.onclick=()=>{$("q").value=q=el.dataset.f;render();});
+
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{
+ tier=c.dataset.tier;document.querySelectorAll(".card").forEach(x=>x.classList.toggle("active",x==c&&tier!==""));render();});
+$("q").oninput=e=>{q=e.target.value.toLowerCase();render();};
+$("city").onchange=e=>{city=e.target.value;render();};
+$("ind").onchange=e=>{ind=e.target.value;render();};
+[["fIpo",v=>ipo=v],["fVisa",v=>visa=v],["fMuc",v=>muc=v],["fVer",v=>ver=v]].forEach(([id,set])=>{
+ $(id).onclick=()=>{$(id).classList.toggle("on");set($(id).classList.contains("on"));render();};});
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{
+ const k=th.dataset.k; if(sortK==k)sortD*=-1; else{sortK=k;sortD=(k=="s"||k=="price"||k=="jobs")?-1:1;} render();});
+counts();render();
+</script>
+</body>
+</html>

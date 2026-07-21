@@ -1,0 +1,980 @@
+{
+"https://buycycle.jobs.personio.com/": {
+"de": 0,
+"global": 0,
+"provider": "personio",
+"url": "https://buycycle.jobs.personio.com/"
+},
+"https://cuculus-gmbh.jobs.personio.com/": {
+"de": 2,
+"global": 6,
+"provider": "personio",
+"url": "https://cuculus-gmbh.jobs.personio.com/"
+},
+"https://dci.jobs.personio.de/": {
+"de": 23,
+"global": 23,
+"provider": "personio",
+"url": "https://dci.jobs.personio.de/"
+},
+"https://dine-in-taste-gmbh.jobs.personio.de/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://dine-in-taste-gmbh.jobs.personio.de/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://geton.jobs.personio.de/?language=en": {
+"de": 0,
+"global": 0,
+"provider": "personio",
+"url": "https://geton.jobs.personio.de/?language=en"
+},
+"https://gymondo-gmbh.jobs.personio.com/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://gymondo-gmbh.jobs.personio.com/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://holoplot.jobs.personio.de/": {
+"de": 5,
+"global": 6,
+"provider": "personio",
+"url": "https://holoplot.jobs.personio.de/"
+},
+"https://homify.jobs.personio.de/?language=en": {
+"de": 0,
+"global": 2,
+"provider": "personio",
+"url": "https://homify.jobs.personio.de/?language=en"
+},
+"https://juit.jobs.personio.com/": {
+"de": 4,
+"global": 4,
+"provider": "personio",
+"url": "https://juit.jobs.personio.com/"
+},
+"https://justplay.jobs.personio.com/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://justplay.jobs.personio.com/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://kugu.jobs.personio.de/?language=en": {
+"de": 3,
+"global": 4,
+"provider": "personio",
+"url": "https://kugu.jobs.personio.de/?language=en"
+},
+"https://linus.jobs.personio.de/?language=en": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://linus.jobs.personio.de/?language=en",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://mvst.jobs.personio.de/?language=en": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://mvst.jobs.personio.de/?language=en",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://onemedia-consulting.jobs.personio.com/": {
+"de": 0,
+"global": 0,
+"provider": "personio",
+"url": "https://onemedia-consulting.jobs.personio.com/"
+},
+"https://tidely.jobs.personio.de/": {
+"de": 1,
+"global": 3,
+"provider": "personio",
+"url": "https://tidely.jobs.personio.de/"
+},
+"https://unu.jobs.personio.de/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://unu.jobs.personio.de/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://welevel.jobs.personio.com/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://welevel.jobs.personio.com/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://xouxou.jobs.personio.de/": {
+"de": null,
+"global": null,
+"provider": "personio",
+"url": "https://xouxou.jobs.personio.de/",
+"error": "HTTPError: HTTP Error 429: Too Many Requests"
+},
+"https://join.com/companies/quant-ip": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/quant-ip"
+},
+"https://join.com/companies/cybervize": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/cybervize"
+},
+"https://constellr.recruitee.com/": {
+"de": 8,
+"global": 8,
+"provider": "recruitee",
+"url": "https://constellr.recruitee.com/"
+},
+"https://boards.greenhouse.io/commercetools": {
+"de": 8,
+"global": 21,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/commercetools"
+},
+"https://apply.workable.com/dlthub/": {
+"de": 0,
+"global": 0,
+"provider": "workable",
+"url": "https://apply.workable.com/dlthub/"
+},
+"https://join.com/companies/qdrant": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/qdrant"
+},
+"https://join.com/companies/cuju": {
+"de": 4,
+"global": 4,
+"provider": "join",
+"url": "https://join.com/companies/cuju"
+},
+"https://careers.smartrecruiters.com/avivgroup": {
+"de": 20,
+"global": 33,
+"provider": "smartrecruiters",
+"url": "https://careers.smartrecruiters.com/avivgroup"
+},
+"https://join.com/companies/primal-state": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/primal-state"
+},
+"https://join.com/companies/craft-aec-karriere": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/craft-aec-karriere"
+},
+"https://boards.greenhouse.io/wolt": {
+"de": 57,
+"global": 264,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/wolt"
+},
+"https://join.com/companies/phoenix": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/phoenix"
+},
+"https://join.com/companies/codepan": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/codepan"
+},
+"https://boards.greenhouse.io/traderepublic": {
+"de": 1,
+"global": 1,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/traderepublic"
+},
+"https://join.com/companies/patent-pilot": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/patent-pilot"
+},
+"https://join.com/companies/cloudsquid": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/cloudsquid"
+},
+"https://boards.greenhouse.io/sumup": {
+"de": 88,
+"global": 375,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/sumup"
+},
+"https://join.com/companies/paretos": {
+"de": 4,
+"global": 4,
+"provider": "join",
+"url": "https://join.com/companies/paretos"
+},
+"https://join.com/companies/cleanhub1": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/cleanhub1"
+},
+"https://boards.greenhouse.io/staffbase": {
+"de": 28,
+"global": 32,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/staffbase"
+},
+"https://boards.greenhouse.io/celonis": {
+"de": 36,
+"global": 226,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/celonis"
+},
+"https://apply.workable.com/circonomit/": {
+"de": 3,
+"global": 3,
+"provider": "workable",
+"url": "https://apply.workable.com/circonomit/"
+},
+"https://join.com/companies/oxolo": {
+"de": 1,
+"global": 1,
+"provider": "join",
+"url": "https://join.com/companies/oxolo"
+},
+"https://join.com/companies/cherrydeck": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/cherrydeck"
+},
+"https://boards.greenhouse.io/raisin": {
+"de": 28,
+"global": 33,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/raisin"
+},
+"https://join.com/companies/osapiens1": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/osapiens1"
+},
+"https://join.com/companies/beesandbears": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/beesandbears"
+},
+"https://boards.greenhouse.io/parloa": {
+"de": 20,
+"global": 56,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/parloa"
+},
+"https://join.com/companies/ordio": {
+"de": 4,
+"global": 4,
+"provider": "join",
+"url": "https://join.com/companies/ordio"
+},
+"https://join.com/companies/barelydigital": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/barelydigital"
+},
+"https://boards.greenhouse.io/helsing": {
+"de": 96,
+"global": 119,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/helsing"
+},
+"https://join.com/companies/onu": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/onu"
+},
+"https://join.com/companies/baind": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/baind"
+},
+"https://boards.greenhouse.io/gigs": {
+"de": 6,
+"global": 38,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/gigs"
+},
+"https://xchange.recruitee.com/": {
+"de": 0,
+"global": 1,
+"provider": "recruitee",
+"url": "https://xchange.recruitee.com/"
+},
+"https://join.com/companies/noca-mobility": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/noca-mobility"
+},
+"https://boards.eu.greenhouse.io/wunderflats": {
+"de": 4,
+"global": 4,
+"provider": "greenhouse",
+"url": "https://boards.eu.greenhouse.io/wunderflats"
+},
+"https://join.com/companies/atopia": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/atopia"
+},
+"https://boards.greenhouse.io/getyourguide": {
+"de": 42,
+"global": 57,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/getyourguide"
+},
+"https://apply.workable.com/careerfoundry/": {
+"de": 0,
+"global": 0,
+"provider": "workable",
+"url": "https://apply.workable.com/careerfoundry/"
+},
+"https://voltaira.recruitee.com/": {
+"de": 3,
+"global": 27,
+"provider": "recruitee",
+"url": "https://voltaira.recruitee.com/"
+},
+"https://join.com/companies/nitrado": {
+"de": 3,
+"global": 3,
+"provider": "join",
+"url": "https://join.com/companies/nitrado"
+},
+"https://join.com/companies/amphiprion": {
+"de": null,
+"global": null,
+"provider": "join",
+"url": "https://join.com/companies/amphiprion",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://boards.greenhouse.io/flix": {
+"de": 83,
+"global": 140,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/flix"
+},
+"https://spectralengines.recruitee.com/": {
+"de": null,
+"global": null,
+"provider": "recruitee",
+"url": "https://spectralengines.recruitee.com/",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://join.com/companies/ninety-9de": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/ninety-9de"
+},
+"https://join.com/companies/akkuracy": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/akkuracy"
+},
+"https://boards.greenhouse.io/contentful": {
+"de": 0,
+"global": 28,
+"provider": "greenhouse",
+"url": "https://boards.greenhouse.io/contentful"
+},
+"https://apply.workable.com/cara-care/": {
+"de": 2,
+"global": 2,
+"provider": "workable",
+"url": "https://apply.workable.com/cara-care/"
+},
+"https://qualifyzegmbh.recruitee.com/": {
+"de": 0,
+"global": 8,
+"provider": "recruitee",
+"url": "https://qualifyzegmbh.recruitee.com/"
+},
+"https://join.com/companies/naxcon": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/naxcon"
+},
+"https://join.com/companies/aifano": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/aifano"
+},
+"https://plantix.recruitee.com/": {
+"de": 0,
+"global": 0,
+"provider": "recruitee",
+"url": "https://plantix.recruitee.com/"
+},
+"https://join.com/companies/tozero": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/tozero"
+},
+"https://join.com/companies/mycolever": {
+"de": 1,
+"global": 1,
+"provider": "join",
+"url": "https://join.com/companies/mycolever"
+},
+"https://join.com/companies/getml": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/getml"
+},
+"https://join.com/companies/aeyde": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/aeyde"
+},
+"https://jobs.ashbyhq.com/n8n": {
+"de": 26,
+"global": 36,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/n8n"
+},
+"https://boards.eu.greenhouse.io/evmos": {
+"de": null,
+"global": null,
+"provider": "greenhouse",
+"url": "https://boards.eu.greenhouse.io/evmos",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://apply.workable.com/labtwin/": {
+"de": 0,
+"global": 0,
+"provider": "workable",
+"url": "https://apply.workable.com/labtwin/"
+},
+"https://makersitegmbh.recruitee.com/": {
+"de": 6,
+"global": 6,
+"provider": "recruitee",
+"url": "https://makersitegmbh.recruitee.com/"
+},
+"https://join.com/companies/tomorrowbiostasis": {
+"de": 2,
+"global": 3,
+"provider": "join",
+"url": "https://join.com/companies/tomorrowbiostasis"
+},
+"https://join.com/companies/mute-labs": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/mute-labs"
+},
+"https://join.com/companies/getglassflow": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/getglassflow"
+},
+"https://join.com/companies/acemate": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/acemate"
+},
+"https://jobs.ashbyhq.com/langdock": {
+"de": 16,
+"global": 16,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/langdock"
+},
+"https://join.com/companies/striime": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/striime"
+},
+"https://join.com/companies/mitai": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/mitai"
+},
+"https://join.com/companies/gauss-robotics": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/gauss-robotics"
+},
+"https://join.com/companies/accountable": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/accountable"
+},
+"https://jobs.ashbyhq.com/knowlix": {
+"de": null,
+"global": null,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/knowlix",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://lernlinkgmbh.recruitee.com/": {
+"de": 2,
+"global": 2,
+"provider": "recruitee",
+"url": "https://lernlinkgmbh.recruitee.com/"
+},
+"https://join.com/companies/fine": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/fine"
+},
+"https://jobs.lever.co/sonarsource": {
+"de": 0,
+"global": 108,
+"provider": "lever",
+"url": "https://jobs.lever.co/sonarsource"
+},
+"https://jobs.ashbyhq.com/kittl": {
+"de": 5,
+"global": 5,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/kittl"
+},
+"https://join.com/companies/zeeg": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/zeeg"
+},
+"https://join.com/companies/meshle": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/meshle"
+},
+"https://join.com/companies/spized": {
+"de": 2,
+"global": 2,
+"provider": "join",
+"url": "https://join.com/companies/spized"
+},
+"https://join.com/companies/zaubar": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/zaubar"
+},
+"https://join.com/companies/medability": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/medability"
+},
+"https://join.com/companies/feniska": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/feniska"
+},
+"https://jobs.lever.co/perpetualabs.com": {
+"de": null,
+"global": null,
+"provider": "lever",
+"url": "https://jobs.lever.co/perpetualabs.com",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://jobs.ashbyhq.com/hawk": {
+"de": 10,
+"global": 14,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/hawk"
+},
+"https://join.com/companies/sonia": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/sonia"
+},
+"https://join.com/companies/yoffix": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/yoffix"
+},
+"https://join.com/companies/solavieve": {
+"de": 0,
+"global": 1,
+"provider": "join",
+"url": "https://join.com/companies/solavieve"
+},
+"https://join.com/companies/mavue": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/mavue"
+},
+"https://join.com/companies/famedly": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/famedly"
+},
+"https://jobs.lever.co/meshcapade": {
+"de": null,
+"global": null,
+"provider": "lever",
+"url": "https://jobs.lever.co/meshcapade",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://jobs.ashbyhq.com/get-ivy": {
+"de": null,
+"global": null,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/get-ivy",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://atheneum.recruitee.com/": {
+"de": 0,
+"global": 5,
+"provider": "recruitee",
+"url": "https://atheneum.recruitee.com/"
+},
+"https://apply.workable.com/gamigo/": {
+"de": 0,
+"global": 0,
+"provider": "workable",
+"url": "https://apply.workable.com/gamigo/"
+},
+"https://join.com/companies/softwaregini": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/softwaregini"
+},
+"https://join.com/companies/yamaha-motor": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/yamaha-motor"
+},
+"https://join.com/companies/lumiform": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/lumiform"
+},
+"https://join.com/companies/faircado": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/faircado"
+},
+"https://jobs.lever.co/Packmatic": {
+"de": 14,
+"global": 14,
+"provider": "lever",
+"url": "https://jobs.lever.co/Packmatic"
+},
+"https://jobs.ashbyhq.com/forto": {
+"de": 11,
+"global": 13,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/forto"
+},
+"https://join.com/companies/xolo": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/xolo"
+},
+"https://join.com/companies/sirius": {
+"de": 4,
+"global": 4,
+"provider": "join",
+"url": "https://join.com/companies/sirius"
+},
+"https://join.com/companies/lubyo": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/lubyo"
+},
+"https://join.com/companies/elevear-tech": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/elevear-tech"
+},
+"https://jobs.ashbyhq.com/tacto": {
+"de": 25,
+"global": 25,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/tacto"
+},
+"https://jobs.ashbyhq.com/deepl": {
+"de": 1,
+"global": 30,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/deepl"
+},
+"https://join.com/companies/wingmaitecom": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/wingmaitecom"
+},
+"https://join.com/companies/silber-salon": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/silber-salon"
+},
+"https://join.com/companies/loudly": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/loudly"
+},
+"https://join.com/companies/egroup": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/egroup"
+},
+"https://jobs.ashbyhq.com/sosafe": {
+"de": 16,
+"global": 22,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/sosafe"
+},
+"https://jobs.ashbyhq.com/choco": {
+"de": 5,
+"global": 10,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/choco"
+},
+"https://join.com/companies/visibi": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/visibi"
+},
+"https://join.com/companies/sidestream": {
+"de": 3,
+"global": 3,
+"provider": "join",
+"url": "https://join.com/companies/sidestream"
+},
+"https://join.com/companies/locoia": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/locoia"
+},
+"https://join.com/companies/dunia": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/dunia"
+},
+"https://jobs.ashbyhq.com/sensmore": {
+"de": 10,
+"global": 10,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/sensmore"
+},
+"https://jobs.ashbyhq.com/bliro": {
+"de": 5,
+"global": 5,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/bliro"
+},
+"https://join.com/companies/unpingcom": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/unpingcom"
+},
+"https://join.com/companies/settinghq": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/settinghq"
+},
+"https://join.com/companies/livello": {
+"de": 1,
+"global": 1,
+"provider": "join",
+"url": "https://join.com/companies/livello"
+},
+"https://arbio.recruitee.com/?utm_source=webflow&utm_medium=b2b": {
+"de": null,
+"global": null,
+"provider": "recruitee",
+"url": "https://arbio.recruitee.com/?utm_source=webflow&utm_medium=b2b",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://apply.workable.com/fioneer/": {
+"de": 78,
+"global": 162,
+"provider": "workable",
+"url": "https://apply.workable.com/fioneer/"
+},
+"https://join.com/companies/dudechem": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/dudechem"
+},
+"https://jobs.ashbyhq.com/se3": {
+"de": 16,
+"global": 16,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/se3"
+},
+"https://jobs.ashbyhq.com/amboss": {
+"de": 9,
+"global": 15,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/amboss"
+},
+"https://join.com/companies/ubitium": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/ubitium"
+},
+"https://join.com/companies/rhesis": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/rhesis"
+},
+"https://join.com/companies/linetweet": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/linetweet"
+},
+"https://join.com/companies/digitaltwin": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/digitaltwin"
+},
+"https://jobs.ashbyhq.com/qonto": {
+"de": 3,
+"global": 46,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/qonto"
+},
+"https://job-boards.eu.greenhouse.io/sealenic": {
+"de": null,
+"global": null,
+"provider": "greenhouse",
+"url": "https://job-boards.eu.greenhouse.io/sealenic",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://join.com/companies/turf": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/turf"
+},
+"https://join.com/companies/refive": {
+"de": 0,
+"global": 1,
+"provider": "join",
+"url": "https://join.com/companies/refive"
+},
+"https://join.com/companies/jupus": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/jupus"
+},
+"https://join.com/companies/dexter-health": {
+"de": 5,
+"global": 5,
+"provider": "join",
+"url": "https://join.com/companies/dexter-health"
+},
+"https://jobs.ashbyhq.com/proxima-fusion": {
+"de": 36,
+"global": 43,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/proxima-fusion"
+},
+"https://gertruddigital.recruitee.com/": {
+"de": null,
+"global": null,
+"provider": "recruitee",
+"url": "https://gertruddigital.recruitee.com/",
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+"https://join.com/companies/trainos": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/trainos"
+},
+"https://join.com/companies/iluxi": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/iluxi"
+},
+"https://jobs.ashbyhq.com/prior-labs": {
+"de": 15,
+"global": 18,
+"provider": "ashby",
+"url": "https://jobs.ashbyhq.com/prior-labs"
+},
+"https://foodji.recruitee.com/": {
+"de": 10,
+"global": 10,
+"provider": "recruitee",
+"url": "https://foodji.recruitee.com/"
+},
+"https://join.com/companies/deeplify": {
+"de": 0,
+"global": 0,
+"provider": "join",
+"url": "https://join.com/companies/deeplify"
+},
+"https://join.com/companies/rahantech": {
+"de": 4,
+"global": 4,
+"provider": "join",
+"url": "https://join.com/companies/rahantech"
+}
+}
